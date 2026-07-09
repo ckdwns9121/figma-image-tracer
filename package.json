@@ -1,7 +1,7 @@
 {
   "name": "figma-image-tracer",
   "version": "1.0.0",
-  "description": "Figma plugin that traces uploaded raster icons into SVG vectors.",
+  "description": "Figma plugin that traces selected raster image layers into editable SVG vectors.",
   "main": "dist/code.js",
   "scripts": {
     "build": "node scripts/build.mjs",
