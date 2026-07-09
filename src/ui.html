@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Tracer</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <h1>Image Tracer</h1>
+        <p>Select a raster icon or image layer in Figma, then trace it into editable vector paths.</p>
+      </header>
+
+      <section class="selection-panel">
+        <span class="label">Selection</span>
+        <strong id="selection-name">No layer selected</strong>
+        <button id="load-button" type="button">Load selected layer</button>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section class="preview-wrap" id="preview-wrap" hidden>
+        <div class="preview-header">
+          <span class="label">Preview</span>
+          <button id="reset-button" type="button">Reset</button>
+        </div>
+        <div class="overlay-preview">
+          <canvas id="source-canvas"></canvas>
+          <div id="svg-preview" class="svg-preview"></div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <label class="checkbox">
+          <input id="show-path" type="checkbox" checked />
+          Show path
+        </label>
+        <label class="checkbox">
+          <input id="show-points" type="checkbox" />
+          Show points
+        </label>
+        <label class="checkbox">
+          <input id="fade-image" type="checkbox" />
+          Fade image
+        </label>
+        <label class="checkbox">
+          <input id="invert-image" type="checkbox" />
+          Invert image
+        </label>
+        <label>
+          Blur
+          <input id="blur" type="range" min="0" max="6" step="1" value="1" />
+        </label>
+        <label>
+          Edge cleanup
+          <input id="cleanup" type="range" min="0" max="4" step="1" value="1" />
+        </label>
+        <label>
+          Threshold
+          <input id="threshold" type="range" min="0" max="255" step="1" value="128" />
+        </label>
+        <label>
+          Ignore less than
+          <input id="ignore" type="range" min="0" max="20" step="1" value="2" />
+        </label>
+        <label>
+          Smoothness
+          <input id="smoothness" type="range" min="1" max="10" step="1" value="6" />
+        </label>
+        <label>
+          Curve optimisation
+          <input id="curve" type="range" min="0.1" max="2" step="0.1" value="0.6" />
+        </label>
+        <label class="checkbox">
+          <input id="monochrome" type="checkbox" checked />
+          Black & white
+        </label>
+        <label class="checkbox">
+          <input id="split-grid" type="checkbox" />
+          Split grid
+        </label>
+        <div class="grid-controls">
+          <label>
+            Columns
+            <input id="grid-cols" type="number" min="1" max="12" step="1" value="4" />
+          </label>
+          <label>
+            Rows
+            <input id="grid-rows" type="number" min="1" max="12" step="1" value="4" />
+          </label>
+        </div>
+      </section>
+
+      <footer>
+        <button id="trace-button" type="button" disabled>Trace</button>
+        <button id="insert-button" type="button" disabled>Insert vector(s)</button>
+      </footer>
+    </main>
+    <!-- UI_SCRIPT -->
+  </body>
+</html>
